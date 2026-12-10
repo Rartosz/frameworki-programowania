@@ -1,6 +1,37 @@
 # LabJobs – oferty pracy w laboratorium i biotechnologii
 
+[![Testy](https://github.com/Rartosz/frameworki-programowania/actions/workflows/tests.yml/badge.svg)](https://github.com/Rartosz/frameworki-programowania/actions/workflows/tests.yml)
+
 Projekt zaliczeniowy z przedmiotu **Frameworki programowania** (Informatyka, sem. VII, 2026/2027).
+
+## Szybki start (Docker) – najprostsze uruchomienie
+
+Wymagany tylko [Docker Desktop](https://www.docker.com/products/docker-desktop/) (uruchomiony).
+
+```bash
+git clone https://github.com/Rartosz/frameworki-programowania.git
+cd frameworki-programowania
+docker compose up --build
+```
+
+Po chwili aplikacja działa pod adresem **http://localhost:8090** (wersja produkcyjna: PHP 8.4 + Apache,
+`APP_ENV=production`, `APP_DEBUG=false`). Przy pierwszym starcie kontener sam:
+
+1. generuje klucz `APP_KEY` (zapisywany w wolumenie, nie w repozytorium),
+2. tworzy bazę SQLite i uruchamia migracje,
+3. dodaje 12 przykładowych ofert,
+4. włącza cache konfiguracji, tras i widoków (`php artisan optimize`).
+
+Dane są w wolumenie Dockera, więc nie znikają po restarcie. Przydatne polecenia:
+
+```bash
+docker compose up -d --build   # uruchomienie w tle
+docker compose logs -f         # podgląd logów
+docker compose down            # zatrzymanie (dane zostają)
+docker compose down -v         # zatrzymanie + usunięcie danych (świeży start)
+```
+
+Jeśli port 8090 jest zajęty, zmień `"8090:80"` w `docker-compose.yml` na inny, np. `"9000:80"`.
 
 ## Opis projektu
 
@@ -37,11 +68,13 @@ Narzędzia pomocnicze (nie są liczone jako frameworki):
 
 ## Wymagania
 
-- PHP **8.3+** z rozszerzeniami: `pdo_sqlite`, `sqlite3`, `mbstring`, `openssl`, `fileinfo`, `curl`, `zip`
-- Composer 2
-- Node.js **22+** i npm (testowane na Node 24)
+- **Docker:** tylko Docker Desktop (patrz „Szybki start” wyżej)
+- **Bez Dockera:**
+  - PHP **8.3+** z rozszerzeniami: `pdo_sqlite`, `sqlite3`, `mbstring`, `openssl`, `fileinfo`, `curl`, `zip`
+  - Composer 2
+  - Node.js **22+** i npm (testowane na Node 24)
 
-## Instalacja i uruchomienie
+## Instalacja i uruchomienie bez Dockera (tryb deweloperski)
 
 ```bash
 git clone https://github.com/Rartosz/frameworki-programowania.git
@@ -50,7 +83,7 @@ cd frameworki-programowania
 composer install                 # zależności PHP
 cp .env.example .env             # konfiguracja (Windows PowerShell: copy .env.example .env)
 php artisan key:generate         # generuje APP_KEY w .env
-php artisan migrate --seed       # tworzy database/database.sqlite i dodaje 12 przykładowych ofert
+php artisan migrate --seed       # tworzy bazę (na pytanie o utworzenie pliku odpowiedz "yes") i dodaje 12 ofert
 npm install                      # zależności front-endu
 npm run build                    # kompiluje SCSS i JS do public/build
 php artisan serve                # aplikacja: http://localhost:8000
@@ -58,6 +91,18 @@ php artisan serve                # aplikacja: http://localhost:8000
 
 Podczas pracy nad wyglądem zamiast `npm run build` można w drugim terminalu uruchomić `npm run dev`
 (Vite odświeża zmiany w SCSS/JS na bieżąco).
+
+### Wersja produkcyjna bez Dockera
+
+W pliku `.env` ustaw `APP_ENV=production` i `APP_DEBUG=false`, a następnie:
+
+```bash
+composer install --no-dev --optimize-autoloader   # bez pakietów deweloperskich
+npm run build                                      # zminifikowane CSS i JS
+php artisan migrate --force
+php artisan optimize                               # cache konfiguracji, tras i widoków
+php artisan serve
+```
 
 ### Zmienne środowiskowe (`.env.example`)
 
@@ -80,6 +125,10 @@ php artisan test        # albo: ./vendor/bin/pest
 ```
 
 Testy działają na osobnej bazie SQLite w pamięci, więc nie zmieniają danych aplikacji.
+
+Testy uruchamiają się też automatycznie po każdym pushu na GitHuba (GitHub Actions,
+`.github/workflows/tests.yml`). Ten sam workflow sprawdza `php artisan optimize` i buduje obraz Dockera.
+Wynik widać w zakładce **Actions** repozytorium i na znaczku na górze README.
 
 | Plik | Scenariusze |
 |---|---|
@@ -209,9 +258,11 @@ Zastosowane zabezpieczenia:
 - **Mass assignment** – model `Offer` przyjmuje tylko pola z `$fillable`.
 - **Limit zapytań** – API przyjmuje maks. 60 zapytań na minutę z jednego IP (`throttle:60,1`).
 - **Konfiguracja w `.env`** – plik w `.gitignore`, w repozytorium tylko `.env.example` bez sekretów.
-- **Brak sekretów w repozytorium** – także w historii commitów.
+- **Brak sekretów w repozytorium** – także w historii commitów. W Dockerze `APP_KEY` jest generowany przy pierwszym starcie i trzymany w wolumenie, a `.dockerignore` nie wpuszcza pliku `.env` do obrazu.
+- **Tryb produkcyjny** – `APP_DEBUG=false` i produkcyjny `php.ini`: użytkownik nie widzi szczegółów błędów ani ścieżek plików.
 
-Do zrobienia w części 3: logowanie i ograniczenie dodawania/edycji/usuwania do zalogowanych użytkowników.
+Możliwe rozszerzenie: logowanie i ograniczenie dodawania/edycji/usuwania do zalogowanych użytkowników
+(obecnie zapis jest otwarty, chroni go walidacja i limit zapytań).
 
 ## Zrzuty ekranu
 
@@ -242,4 +293,6 @@ resources/views/components/                    – komponenty Blade wielokrotneg
 resources/js/                                  – logika stron (Alpine.js) i wywołania API
 resources/scss/                                – motyw Bulmy i własne style
 tests/Feature/                                 – testy Pest
+Dockerfile, docker/, docker-compose.yml        – obraz produkcyjny (PHP 8.4 + Apache)
+.github/workflows/tests.yml                    – automatyczne testy (GitHub Actions)
 ```

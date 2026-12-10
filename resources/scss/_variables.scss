@@ -1,0 +1,21 @@
+// Paleta i stałe wzorowane na labratsjobs.pl
+$blue: #00a2dd;      // główny kolor (przyciski, linki)
+$green: #14a077;     // akcent ("Dodaj ofertę")
+$ink: #0f172a;       // tekst nagłówków
+$muted: #64748b;     // tekst pomocniczy
+$border: #e2e8f0;    // obramowania kart
+$bg-soft: #f8fafc;   // jasne tło sekcji
+
+$font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$radius: 12px;
+$shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+// Wspólny efekt najechania na kartę
+@mixin card-hover {
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+        box-shadow: $shadow;
+        transform: translateY(-2px);
+    }
+}

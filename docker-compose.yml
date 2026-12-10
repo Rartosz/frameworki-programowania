@@ -1,0 +1,22 @@
+# Uruchomienie: docker compose up --build   ->   http://localhost:8090
+services:
+  app:
+    build: .
+    image: labjobs
+    container_name: labjobs
+    ports:
+      - "8090:80"
+    environment:
+      APP_NAME: LabJobs
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8090
+      APP_LOCALE: pl
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      LOG_CHANNEL: stderr
+    volumes:
+      - labjobs-data:/data   # baza SQLite + wygenerowany APP_KEY
+
+volumes:
+  labjobs-data:

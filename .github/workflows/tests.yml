@@ -1,0 +1,47 @@
+# Automatyczne testy po każdym pushu i pull requeście (GitHub Actions)
+name: Testy
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Instalacja PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3, mbstring
+          coverage: none
+
+      - name: Instalacja zależności PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Konfiguracja aplikacji
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Testy Pest
+        run: php artisan test
+
+      - name: Sprawdzenie cache produkcyjnego (config, trasy, widoki)
+        run: |
+          php artisan optimize
+          php artisan optimize:clear
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Budowa obrazu Dockera
+        run: docker build -t labjobs .

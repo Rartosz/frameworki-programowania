@@ -7,7 +7,7 @@ services:
     ports:
       - "8090:80"
     environment:
-      APP_NAME: LabJobs
+      APP_NAME: LabratsJobs.pl
       APP_ENV: production
       APP_DEBUG: "false"
       APP_URL: http://localhost:8090

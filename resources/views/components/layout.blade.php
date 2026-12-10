@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' | ' : '' }}{{ config('app.name') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/labratsjobs-icon.png') }}">
     @fonts
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
 </head>
@@ -15,8 +16,7 @@
         <div class="container">
             <div class="navbar-brand">
                 <a class="navbar-item brand-logo" href="{{ route('home') }}">
-                    <span class="brand-icon" aria-hidden="true">🧪</span>
-                    <span>Lab<b>Jobs</b></span>
+                    <img src="{{ asset('images/labratsjobs-logo.jpeg') }}" alt="{{ config('app.name') }}" width="154" height="44">
                 </a>
                 <a role="button" class="navbar-burger" :class="{ 'is-active': open }" @click="open = !open"
                    aria-label="Menu" :aria-expanded="open">

@@ -1,0 +1,16 @@
+// 1. Własne zmienne
+@use "variables" as v;
+
+// 2. Bulma (framework UI) z nadpisanymi zmiennymi motywu
+@use "bulma/sass" with (
+    $family-primary: v.$font,
+    $primary: v.$blue,
+    $link: v.$blue,
+    $success: v.$green,
+    $radius: 8px,
+    $radius-large: v.$radius
+);
+
+// 3. Własne style aplikacji
+@use "layout";
+@use "offers";

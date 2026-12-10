@@ -1,0 +1,88 @@
+@use "variables" as v;
+
+body {
+    color: v.$ink;
+    background: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+// Ukrywa elementy Alpine.js, zanim skrypt się uruchomi
+[x-cloak] {
+    display: none !important;
+}
+
+// Komunikat ładowania
+.loading-box {
+    text-align: center;
+    padding: 3rem 0;
+
+    .progress {
+        max-width: 240px;
+        margin: 0 auto 1rem;
+    }
+}
+
+// Pasek nawigacji
+.navbar {
+    border-bottom: 1px solid v.$border;
+
+    .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: v.$ink;
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: v.$ink;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        b {
+            color: v.$blue;
+        }
+    }
+}
+
+// Sekcja powitalna z wyszukiwarką
+.hero.is-lab {
+    background: linear-gradient(180deg, #e8f6fc 0%, v.$bg-soft 100%);
+
+    .title {
+        color: v.$ink;
+    }
+
+    .subtitle {
+        color: v.$muted;
+    }
+}
+
+// Powiadomienie (toast) w prawym dolnym rogu
+.toast {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 50;
+    max-width: 22rem;
+    box-shadow: v.$shadow;
+}
+
+.footer {
+    background: v.$bg-soft;
+    border-top: 1px solid v.$border;
+    padding: 2rem 1.5rem;
+    color: v.$muted;
+}

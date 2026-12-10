@@ -1,0 +1,60 @@
+@use "variables" as v;
+
+// Biały "pasek" wyszukiwarki na stronie głównej
+.search-box {
+    background: #fff;
+    border-radius: v.$radius;
+    box-shadow: v.$shadow;
+    padding: 1rem;
+}
+
+// Filtry kategorii w formie "pigułek"
+.category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .button {
+        border-radius: 999px;
+    }
+}
+
+// Lista kart ofert
+.offer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+// Karta oferty na liście
+.offer-card {
+    display: block;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    color: v.$ink;
+    @include v.card-hover;
+
+    .offer-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .offer-meta {
+        color: v.$muted;
+        font-size: 0.9rem;
+    }
+
+    .offer-salary {
+        font-weight: 600;
+        color: v.$green;
+        white-space: nowrap;
+    }
+}
+
+// Szczegóły oferty
+.offer-description {
+    white-space: pre-line; // zachowuje akapity z opisu
+    line-height: 1.7;
+}

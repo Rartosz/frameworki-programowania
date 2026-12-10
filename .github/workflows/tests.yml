@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Pobranie kodu
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Instalacja PHP 8.4
         uses: shivammathur/setup-php@v2
@@ -23,10 +23,12 @@ jobs:
       - name: Instalacja zależności PHP
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Konfiguracja aplikacji
+      - name: Konfiguracja aplikacji i baza danych
         run: |
           cp .env.example .env
           php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force --seed
 
       - name: Testy Pest
         run: php artisan test
@@ -41,7 +43,7 @@ jobs:
 
     steps:
       - name: Pobranie kodu
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Budowa obrazu Dockera
         run: docker build -t labjobs .

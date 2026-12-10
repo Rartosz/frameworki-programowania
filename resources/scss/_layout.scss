@@ -32,28 +32,10 @@ main {
 .navbar {
     border-bottom: 1px solid v.$border;
 
-    .brand-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-weight: 700;
-        font-size: 1.25rem;
-        color: v.$ink;
-
-        .brand-icon {
-            display: grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: v.$ink;
-            color: #fff;
-            font-size: 1rem;
-        }
-
-        b {
-            color: v.$blue;
-        }
+    // Logo LabratsJobs.pl – Bulma domyślnie ogranicza obrazki w navbarze do 1.75rem
+    .brand-logo img {
+        max-height: 44px;
+        width: auto;
     }
 }
 

@@ -1,4 +1,4 @@
-# LabJobs – oferty pracy w laboratorium i biotechnologii
+# LabratsJobs.pl – oferty pracy w laboratorium i biotechnologii
 
 [![Testy](https://github.com/Rartosz/frameworki-programowania/actions/workflows/tests.yml/badge.svg)](https://github.com/Rartosz/frameworki-programowania/actions/workflows/tests.yml)
 
@@ -35,11 +35,13 @@ Jeśli port 8090 jest zajęty, zmień `"8090:80"` w `docker-compose.yml` na inny
 
 ## Opis projektu
 
-LabJobs to prosty portal z ofertami pracy dla branży life science (laboratoria, biotechnologia,
-mikrobiologia, diagnostyka, kontrola jakości), wzorowany na serwisie [labratsjobs.pl](https://labratsjobs.pl).
+Uproszczona, studencka wersja mojego serwisu [labratsjobs.pl](https://labratsjobs.pl) – portalu z ofertami pracy
+dla branży life science (laboratoria, biotechnologia, mikrobiologia, diagnostyka, kontrola jakości).
+Logo i nazwa pochodzą z oryginalnego serwisu (należą do autora projektu). Oryginał działa na WordPressie,
+a ta wersja jest napisana od zera w Laravelu.
 
 - **Dla kogo:** dla osób szukających pracy w laboratorium oraz dla pracodawców, którzy publikują ogłoszenia.
-- **Problem:** oferty z tej niszy giną w ogólnych portalach. LabJobs zbiera je w jednym miejscu
+- **Problem:** oferty z tej niszy giną w ogólnych portalach. LabratsJobs.pl zbiera je w jednym miejscu
   i pozwala filtrować po specjalizacji i mieście.
 - **Główny zasób (CRUD):** oferta pracy (tytuł, firma, miasto, kategoria, rodzaj umowy, widełki, opis, data dodania).
 
@@ -110,7 +112,7 @@ Plik `.env` **nie trafia do repozytorium** (jest w `.gitignore`). Najważniejsze
 
 | Zmienna | Opis |
 |---|---|
-| `APP_NAME` | nazwa aplikacji widoczna w tytule strony (`LabJobs`) |
+| `APP_NAME` | nazwa aplikacji widoczna w tytule strony (`LabratsJobs.pl`) |
 | `APP_ENV` | środowisko: `local` lub `production` |
 | `APP_KEY` | klucz szyfrowania – generowany przez `php artisan key:generate`, nigdy nie commitujemy |
 | `APP_DEBUG` | `true` lokalnie, `false` na produkcji (ukrywa szczegóły błędów) |

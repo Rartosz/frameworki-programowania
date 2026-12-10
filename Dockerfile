@@ -1,4 +1,4 @@
-# Obraz produkcyjny LabJobs: PHP 8.4 + Apache, baza SQLite w wolumenie.
+# Obraz produkcyjny LabratsJobs.pl: PHP 8.4 + Apache, baza SQLite w wolumenie.
 # Budowanie w 3 etapach – do końcowego obrazu trafiają tylko gotowe pliki.
 
 # --- Etap 1: zależności PHP (bez pakietów deweloperskich) ---

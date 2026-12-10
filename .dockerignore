@@ -1,0 +1,20 @@
+# Pliki, które NIE trafiają do obrazu Dockera
+.git
+.github
+.claude
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+public/build
+public/hot
+database/*.sqlite*
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests
+docs
+*.docx
+bootstrap/cache/*.php
